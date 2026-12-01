@@ -1,0 +1,9 @@
+# Local .terraform directories (downloaded providers & modules)
+**/.terraform/*
+
+# State files (contain sensitive infrastructure details & secrets in plaintext)
+*.tfstate
+*.tfstate.*
+
+# Ignore saved plan files (contain raw state & proposed secrets)
+*.tfplan
