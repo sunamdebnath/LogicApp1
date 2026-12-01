@@ -1,8 +1,10 @@
+# Creates the resource group that contains the workflow infrastructure.
 resource "azurerm_resource_group" "rg_workflow2_rg1" {
     name     = var.resource_group_name
     location = var.location
 }
 
+# Provides storage for the Logic App's application and workflow data.
 resource "azurerm_storage_account" "sa_workflow2_sa1" {
     name                     = var.storage_account_name
     resource_group_name      = azurerm_resource_group.rg_workflow2_rg1.name
@@ -14,6 +16,7 @@ resource "azurerm_storage_account" "sa_workflow2_sa1" {
     ]
 }
 
+# Defines the hosting plan used by the Logic App Standard instance.
 resource "azurerm_service_plan" "sp_workflow2_sp1" {
     name                = var.service_plan_name
     location            = azurerm_resource_group.rg_workflow2_rg1.location
@@ -26,6 +29,7 @@ resource "azurerm_service_plan" "sp_workflow2_sp1" {
     ]
 }
 
+# Deploys the Logic App Standard workflow and assigns it a system-managed identity.
 resource "azurerm_logic_app_standard" "lapp_workflow2_lapp1" {
     name                       = var.logic_app_name
     location                   = azurerm_resource_group.rg_workflow2_rg1.location
@@ -44,6 +48,7 @@ resource "azurerm_logic_app_standard" "lapp_workflow2_lapp1" {
     }
 }
 
+# Stores application secrets in Key Vault and grants the Logic App access to them.
 resource "azurerm_key_vault" "kv_workflow2_vault2" {
     name                       = var.key_vault_name
     resource_group_name        = azurerm_resource_group.rg_workflow2_rg1.name
